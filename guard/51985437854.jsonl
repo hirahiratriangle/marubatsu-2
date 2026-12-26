@@ -1,0 +1,4 @@
+{"time": "2026-12-26T17:52:44.654795+00:00", "agent": "youken", "tool": "Bash", "article": "第4条4", "reason": "ほかのリポジトリ（$R）は扱わない"}
+{"time": "2026-12-26T17:52:45.998172+00:00", "agent": "youken", "tool": "Bash", "article": "第4条4", "reason": "ほかのリポジトリ（$R）は扱わない"}
+{"time": "2026-12-26T17:53:31.109626+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/mitate.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T17:53:34.174461+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/mitate.md）を読めないため、名乗りを確かめられない"}
