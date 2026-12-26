@@ -1,0 +1,15 @@
+{"time": "2026-12-26T16:36:19.171335+00:00", "agent": "chousei", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（chousei-an.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:36:27.788381+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kaizen-an6.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:36:56.634937+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/rp/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:36:59.066704+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/rp/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:37:12.574086+00:00", "agent": "seika", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-26T16:37:20.711102+00:00", "agent": "shugo", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/shugo6/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:37:43.979205+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/youken-an.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:37:46.580179+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/youken-an.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:37:53.986811+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/seika6/an.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:38:32.381006+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/t6/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:38:40.262201+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（body.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:40:28.646505+00:00", "agent": "youken", "tool": "Bash", "article": "第4条4", "reason": "ほかのリポジトリ（$R）は扱わない"}
+{"time": "2026-12-26T16:40:47.656251+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/youken-b2/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T16:45:07.140568+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【jissou】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-26T16:45:31.081345+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "push先のブランチ（2>/dev/null）は「agent/jissou/…」にする。どのエージェントの仕事かを残すため（例：git push origin HEAD:agent/jissou/14-top-page）"}
