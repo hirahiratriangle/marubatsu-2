@@ -1,15 +1,15 @@
 {
- "key": "c0e1eea638770a5e",
+ "key": "d47fdc7dccb6f764",
  "pick": {
-  "chousei": "sonnet・medium",
+  "chousei": "haiku・high",
   "hantai": "opus・high",
   "jissou": "opus・high",
-  "kaizen": "sonnet・medium",
+  "kaizen": "haiku・high",
   "kiroku": "haiku・high",
-  "riyousha": "sonnet・medium",
+  "riyousha": "haiku・high",
   "seika": "opus・high",
   "shugo": "opus・high",
   "test": "opus・high",
-  "youken": "opus・high"
+  "youken": "sonnet・medium"
  }
 }
