@@ -168,6 +168,22 @@ const checks = {
       assert.equal(await boardOf(t), 'o.......x', `持ち越し（${way}）`)
       await t.close()
     }
+    // マウスの別のボタンを押したままにすると、左の押し始めは pointerdown で届かない
+    for (const button of ['right', 'middle', 'back']) {
+      const t = await open({ computer: [9, 8] })
+      await t.press('#start')
+      const at = await t.point(t.cell(1)); await t.page.mouse.move(at.x, at.y); await t.page.mouse.down({ button })
+      await t.press(t.cell(1))
+      await t.ways.mouse.down(t.cell(5))
+      assert.match((await t.look()).status, /コンピューターの番/)
+      await t.settled()
+      await t.ways.mouse.up(); await sleep(1000)
+      assert.equal(await boardOf(t), 'o.......x', `持ち越し（${button} を押したままの左）`)
+      await t.press(t.cell(5))
+      assert.equal(await boardOf(t), 'o...o...x', `${button} を押したままの左で、押し直す`)
+      await t.page.mouse.up({ button })
+      await t.close()
+    }
     for (const way of ['mouse', 'touch']) {
       const t = await open({ computer: [9] })
       await t.press('#start')

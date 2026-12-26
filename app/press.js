@@ -9,11 +9,18 @@ const watchPresses = (serial) => {
   const pressOf = (event) => ({ serial: serial(), control: controlOf(event) })
   const forget = (map, id, delay) => {
     const press = map.get(id)
+    if (press) press.released = true
     setTimeout(() => { if (map.get(id) === press) map.delete(id) }, delay)
   }
   const on = (type, listener) => document.addEventListener(type, listener, true)
 
-  on('pointerdown', (event) => pointers.set(event.pointerId, pressOf(event)))
+  // click になるのは主のボタン（button が 0）だけ。別のボタンを押したままだと、主のボタンの上げ下げは pointermove で届く
+  on('pointerdown', (event) => { if (event.button === 0) pointers.set(event.pointerId, pressOf(event)) })
+  on('pointermove', (event) => {
+    if (event.button !== 0) return
+    if (event.buttons & 1) pointers.set(event.pointerId, pressOf(event))
+    else forget(pointers, event.pointerId, 1000)
+  })
   on('pointercancel', (event) => pointers.delete(event.pointerId))
   // 指の click は、離したあとの setTimeout(0) より後に届く。click が来ない押し（外で離すなど）だけを、ここで忘れる
   on('pointerup', (event) => forget(pointers, event.pointerId, 1000))
@@ -24,8 +31,13 @@ const watchPresses = (serial) => {
     // 押し始めを見ていない繰り返し（押したまま窓を離れて戻ったなど）は、受けない押し始めとする
     else if (!keys.has(event.code)) keys.set(event.code, { serial: null, control: null })
   })
-  // スペースの click は、keyup の処理のあとに届く
-  on('keyup', (event) => forget(keys, event.code, 0))
+  on('keyup', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    // 押し始めを見ていない離しも同じ（Firefox は、窓を離れて戻ったあとの離しだけで click を出す）
+    if (!keys.has(event.code)) keys.set(event.code, { serial: null, control: null })
+    // スペースの click は、keyup の処理のあとに届く
+    forget(keys, event.code, 0)
+  })
   window.addEventListener('blur', () => keys.clear())
 
   on('click', (event) => {
@@ -34,7 +46,8 @@ const watchPresses = (serial) => {
       const own = pointers.get(event.pointerId)
       presses = own ? [own] : [...pointers.values()]
       if (own) pointers.delete(event.pointerId)
-      else pointers.clear()
+      // どの押しの click か分からない時は、離し終えた覚えだけを消す（押している途中の指の覚えは残す）
+      else for (const [id, press] of pointers) if (press.released) pointers.delete(id)
     } else {
       presses = [...keys.values()]
     }

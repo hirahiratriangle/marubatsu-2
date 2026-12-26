@@ -23,10 +23,10 @@ button {
 }
 .cell { position: relative; }
 .cell[data-mark="o"]::before {
-  content: ""; position: absolute; inset: 18%; border: 9px solid #1558b0; border-radius: 50%;
+  content: ""; position: absolute; inset: 18%; border: calc(var(--cell) * 9 / 96) solid #1558b0; border-radius: 50%;
 }
 .cell[data-mark="x"]::before, .cell[data-mark="x"]::after {
-  content: ""; position: absolute; left: 10%; right: 10%; top: calc(50% - 5px); height: 10px;
+  content: ""; position: absolute; left: 10%; right: 10%; top: calc(50% - var(--cell) * 5 / 96); height: calc(var(--cell) * 10 / 96);
   background: #1b1b1b; border-radius: 5px; transform: rotate(45deg);
 }
 .cell[data-mark="x"]::after { transform: rotate(-45deg); }
