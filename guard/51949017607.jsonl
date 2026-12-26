@@ -1,0 +1,13 @@
+{"time": "2026-12-26T12:44:38.649661+00:00", "agent": "youken", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-26T12:45:18.816885+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/yk-a4/comment.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:46:49.374897+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【kiroku】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-26T12:47:06.165556+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/seika-pr4.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:47:09.546221+00:00", "agent": "chousei", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/chousei-pr4.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:47:12.707031+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/seika-pr4.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:47:20.800701+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$d/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:47:20.814335+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kaizen-pr4.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:47:21.780455+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（body.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:47:23.373374+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/jissou-touch/body.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:48:27.328596+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/hantai-pr4.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:48:41.693852+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/test-a6/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T12:48:44.481062+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/test-a6/c.md）を読めないため、名乗りを確かめられない"}
