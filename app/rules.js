@@ -29,7 +29,14 @@ const Rules = (() => {
   const finishing = (board, mark) => emptyCells(board).filter((i) => judge(put(board, i, mark)).winner === mark)
 
   // 双方が最善を尽くしたときの結果を、mark から見た 1（勝ち）・0（引き分け）・-1（負け）で返す。次に打つのは turn
+  // 一度読んだ盤面は覚える。毎回終わりまで読むと、遅い CPU の1手目が1秒を超える（R3）
+  const known = new Map()
   const outcome = (board, mark, turn) => {
+    const key = board.map((m) => m ?? '.').join('') + mark + turn
+    if (!known.has(key)) known.set(key, readOutcome(board, mark, turn))
+    return known.get(key)
+  }
+  const readOutcome = (board, mark, turn) => {
     const { over, winner } = judge(board)
     if (over) return winner === null ? 0 : winner === mark ? 1 : -1
     const results = emptyCells(board).map((i) => outcome(put(board, i, turn), mark, other(turn)))
