@@ -8,7 +8,7 @@
 | hantai | 3 | 持ち越される押下・焦点・枠の中の違いなど、通ったように見えて外れる所を突く |
 | jissou | 4 | 盤面・判定・手番の状態と、360×640、枠の中で動く形を最初に決める。あとの直しが大きい |
 | kaizen | 1 | 反復の終わりの比べ |
-| kiroku | 0 | 反復1では記録を書かない（運用記録は受け入れのあと） |
+| kiroku | 0 | 反復1では記録を書かず、立場を表すことが中心（運用記録は受け入れのあと） |
 | riyousha | 1 | 動くものを触って確かめる |
 | seika | 2 | 確かめ方どおりに動きを見る |
 | shugo | 2 | 手を勧めない・代わりに打たない・外へ出ないの確かめ |
@@ -25,15 +25,15 @@
 | エージェント | 組 | 見込み（点） |
 |---|---|---|
 | chousei | sonnet・high | 2.3 |
-| hantai | opus・high | 4.5 |
-| jissou | opus・high | 4.6 |
-| kaizen | opus・high | 4.7 |
+| hantai | opus・high | 5.0 |
+| jissou | opus・high | 4.8 |
+| kaizen | sonnet・medium | 1.0 |
 | kiroku | haiku・high | 0.3 |
-| riyousha | opus・high | 4.6 |
-| seika | opus・high | 4.6 |
-| shugo | opus・high | 4.6 |
-| test | opus・high | 4.6 |
-| youken | opus・high | 4.6 |
+| riyousha | opus・high | 4.5 |
+| seika | opus・high | 4.7 |
+| shugo | opus・high | 4.3 |
+| test | opus・high | 5.2 |
+| youken | opus・high | 6.7 |
 
 ## 組の良さ
 
