@@ -1,0 +1,69 @@
+'use strict'
+// まるばつゲームの決まり。画面には触らない。test.sh も、この同じファイルを読む。
+// 盤面は長さ9の並び（左上から右下へ）。空きは null、印は 'o' か 'x'。
+const Rules = (() => {
+  // D2：横3・縦3・斜め2。画面の線（index.html の data-line）も、この順
+  const LINES = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6],
+  ]
+
+  const other = (mark) => (mark === 'o' ? 'x' : 'o')
+
+  const emptyCells = (board) => [...board.keys()].filter((i) => board[i] === null)
+
+  // D2・D3：そろった列（LINES の番号）、勝った印、終わったか
+  const judge = (board) => {
+    const lines = [...LINES.keys()].filter((n) => {
+      const [a, b, c] = LINES[n]
+      return board[a] !== null && board[a] === board[b] && board[a] === board[c]
+    })
+    const winner = lines.length ? board[LINES[lines[0]][0]] : null
+    return { lines, winner, over: winner !== null || !board.includes(null) }
+  }
+
+  // コンピューターの打ってよいマス（番号順）。強さごとに、盤面と自分の印だけから決める
+  const CANDIDATES = {
+    weak: (board) => emptyCells(board), // D5
+  }
+  const candidates = (board, mark, level) => CANDIDATES[level](board, mark)
+
+  // 乱数は、候補の数によらず、1手にちょうど1回使う
+  const choose = (board, mark, level, random) => {
+    const cells = candidates(board, mark, level)
+    return cells[Math.floor(random() * cells.length)]
+  }
+
+  // ゲーム1つの記録。盤面・手番・勝敗は、ここから毎回計算する。
+  // 先手は、前のゲームと入れ替わる（R4）
+  const newGame = (previous, humanMark, level) => ({
+    humanMark,
+    level,
+    humanFirst: previous ? !previous.humanFirst : true,
+    moves: [],
+  })
+
+  const markOf = (game, who) => (who === 'human' ? game.humanMark : other(game.humanMark))
+
+  const boardOf = (game) => {
+    const first = markOf(game, game.humanFirst ? 'human' : 'computer')
+    const board = Array(9).fill(null)
+    game.moves.forEach((cell, n) => { board[cell] = n % 2 === 0 ? first : other(first) })
+    return board
+  }
+
+  // 'human'・'computer'、終わっていれば null
+  const turnOf = (game) => {
+    if (judge(boardOf(game)).over) return null
+    return (game.moves.length % 2 === 0) === game.humanFirst ? 'human' : 'computer'
+  }
+
+  // who の番で、空いているマスのときだけ、1手進めたゲームを返す。ほかは同じゲームを返す
+  const play = (game, who, cell) =>
+    turnOf(game) === who && boardOf(game)[cell] === null
+      ? { ...game, moves: [...game.moves, cell] }
+      : game
+
+  return { LINES, other, judge, candidates, choose, newGame, markOf, boardOf, turnOf, play }
+})()
