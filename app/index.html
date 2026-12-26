@@ -36,6 +36,19 @@
       <button type="button" id="start">はじめる</button>
       <button type="button" id="again" hidden>もう一度遊ぶ</button>
     </div>
+    <fieldset class="choice">
+      <legend>あなたの印</legend>
+      <label><input type="radio" name="mark" value="o" checked><span>○</span></label>
+      <label><input type="radio" name="mark" value="x"><span>×</span></label>
+    </fieldset>
+    <fieldset class="choice">
+      <legend>強さ</legend>
+      <label><input type="radio" name="level" value="weak"><span>よわい</span></label>
+      <label><input type="radio" name="level" value="normal" checked><span>ふつう</span></label>
+      <label><input type="radio" name="level" value="strong"><span>つよい（勝てません）</span></label>
+    </fieldset>
+    <p id="score">あなたの勝ち <b id="wins">0</b>　負け <b id="losses">0</b>　引き分け <b id="draws">0</b></p>
+    <p id="note">読み込み直すと成績は消えます</p>
   </main>
   <script src="rules.js"></script>
   <script src="press.js"></script>

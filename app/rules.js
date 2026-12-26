@@ -23,9 +23,46 @@ const Rules = (() => {
     return { lines, winner, over: winner !== null || !board.includes(null) }
   }
 
+  const put = (board, cell, mark) => board.with(cell, mark)
+
+  // mark が置けば、mark の列がそろうマスの全部
+  const finishing = (board, mark) => emptyCells(board).filter((i) => judge(put(board, i, mark)).winner === mark)
+
+  // 双方が最善を尽くしたときの結果を、mark から見た 1（勝ち）・0（引き分け）・-1（負け）で返す。次に打つのは turn
+  const outcome = (board, mark, turn) => {
+    const { over, winner } = judge(board)
+    if (over) return winner === null ? 0 : winner === mark ? 1 : -1
+    const results = emptyCells(board).map((i) => outcome(put(board, i, turn), mark, other(turn)))
+    return turn === mark ? Math.max(...results) : Math.min(...results)
+  }
+
+  // D7：結果がいちばん良くなる手の全部（手数の長さは見ない）
+  const bestMoves = (board, mark) => {
+    const cells = emptyCells(board)
+    const results = cells.map((i) => outcome(put(board, i, mark), mark, other(mark)))
+    return cells.filter((_, n) => results[n] === Math.max(...results))
+  }
+
+  // 先に当てはまるもの（空でない最初の並び）
+  const firstOf = (...lists) => lists.find((make) => make().length)()
+
   // コンピューターの打ってよいマス（番号順）。強さごとに、盤面と自分の印だけから決める
   const CANDIDATES = {
     weak: (board) => emptyCells(board), // D5
+    // D6
+    normal: (board, mark) => firstOf(
+      () => finishing(board, mark),
+      () => finishing(board, other(mark)),
+      () => emptyCells(board),
+    ),
+    strong: (board, mark) => { // D7
+      const best = bestMoves(board, mark)
+      return firstOf(
+        () => finishing(board, mark),
+        () => finishing(board, other(mark)).filter((i) => best.includes(i)),
+        () => best,
+      )
+    },
   }
   const candidates = (board, mark, level) => CANDIDATES[level](board, mark)
 

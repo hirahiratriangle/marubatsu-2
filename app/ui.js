@@ -12,6 +12,8 @@
 
   // 状態はこれだけ。いまのゲームは最後の1つで、画面に出すものは、すべてここから計算する
   let games = []
+  const inputs = [...document.querySelectorAll('.choice input')]
+  const chosen = (name) => inputs.find((input) => input.name === name && input.checked).value
   const current = () => games.at(-1)
   const serial = () => `${games.length}-${current()?.moves.length ?? 0}`
 
@@ -25,6 +27,14 @@
     if (Rules.turnOf(game) === 'computer') return 'コンピューターの番です'
     const computerWasFirst = !game.humanFirst && game.moves.length === 1
     return `${computerWasFirst ? 'コンピューターが先に置きました。' : ''}あなたの番です（あなたは ${SIGN[game.humanMark]}）`
+  }
+
+  // 成績は、終局したゲームを、そのゲームの印で数える（D4）
+  const resultOf = (game) => {
+    const { over, winner } = Rules.judge(Rules.boardOf(game))
+    if (!over) return null
+    if (winner === null) return 'draw'
+    return winner === game.humanMark ? 'win' : 'loss'
   }
 
   const render = () => {
@@ -43,7 +53,15 @@
     lines.forEach((line, n) => line.classList.toggle('shown', done.includes(n)))
     start.hidden = game !== undefined
     again.hidden = !over
-    status.textContent = messageOf(game)
+    // 文ごとに折れないかたまりにする（A15）
+    const line = document.createElement('div')
+    for (const text of messageOf(game).split(/(?<=。)/)) line.append(Object.assign(document.createElement('span'), { textContent: text }))
+    status.replaceChildren(line)
+    for (const input of inputs) input.disabled = game !== undefined && !over
+    const results = games.map(resultOf)
+    for (const [id, result] of [['wins', 'win'], ['losses', 'loss'], ['draws', 'draw']]) {
+      document.getElementById(id).textContent = results.filter((r) => r === result).length
+    }
   }
 
   const update = (game, isNew) => {
@@ -67,7 +85,7 @@
   const startGame = () => {
     // 押したボタンが消える前に、焦点を盤面の入れ物へ移す。特定のマスへは移さない（B4、二度押し）
     board.focus({ preventScroll: true })
-    update(Rules.newGame(current(), 'o', 'weak'), true)
+    update(Rules.newGame(current(), chosen('mark'), chosen('level')), true)
   }
 
   watchPresses(serial)

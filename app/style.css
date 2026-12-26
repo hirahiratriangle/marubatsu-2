@@ -11,6 +11,8 @@ body { margin: 0; background: #fff; color: #1b1b1b; font: 16px/22px system-ui, s
 main { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; }
 
 /* 2行ぶんの高さを、いつも取る（文の長さで盤面が動かない） */
+#status span { display: inline-block; }
+#status > div { flex: none; max-width: 100%; }
 #status { margin: 0; height: 44px; display: flex; align-items: center; text-align: center; font-weight: bold; }
 
 #board {
@@ -41,3 +43,25 @@ button {
 
 :focus-visible { outline: 4px solid #e07a00; outline-offset: 1px; }
 .cell:focus-visible { z-index: 1; }
+
+/* 選ぶ所：選んだものは、色のほかに、丸の中の点と太い下線で分かる。使えないあいだは点線の枠 */
+.choice { display: flex; align-items: stretch; gap: 4px; height: 44px; margin: 0; padding: 0; border: 0; }
+.choice legend { float: left; display: flex; align-items: center; height: 44px; padding: 0 4px 0 0; font-size: 13px; }
+.choice label {
+  display: flex; align-items: center; gap: 2px; min-width: 44px; padding: 0 4px; border: 2px solid #555; border-radius: 6px;
+  font-size: 13px; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.choice input { margin: 0; }
+.choice label:has(:checked) { border-width: 4px; padding: 0 2px; font-weight: bold; }
+.choice label:has(:disabled) { border-style: dashed; color: #666; }
+.choice label:has(:focus-visible) { outline: 4px solid #e07a00; outline-offset: 1px; }
+.choice input:focus-visible { outline: none; }
+#score, #note { margin: 0; white-space: nowrap; }
+#score { line-height: 24px; }
+#note { font-size: 12px; line-height: 20px; }
+
+/* 色を置き換える表示では、背景の色が消えるので、× を文字の色で塗る */
+@media (forced-colors: active) {
+  .cell[data-mark="x"]::before, .cell[data-mark="x"]::after { background: CanvasText; forced-color-adjust: none; }
+  .choice label:has(:disabled) { color: GrayText; border-color: GrayText; }
+}
