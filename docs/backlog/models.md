@@ -24,16 +24,16 @@
 
 | エージェント | 組 | 見込み（点） |
 |---|---|---|
-| chousei | sonnet・medium | 1.7 |
-| hantai | opus・high | 7.1 |
-| jissou | opus・high | 8.4 |
-| kaizen | haiku・high | 0.7 |
+| chousei | haiku・high | 0.7 |
+| hantai | opus・high | 7.3 |
+| jissou | opus・high | 8.5 |
+| kaizen | haiku・high | 0.8 |
 | kiroku | haiku・high | 0.3 |
-| riyousha | sonnet・medium | 1.6 |
-| seika | opus・high | 6.1 |
-| shugo | opus・high | 5.5 |
-| test | opus・high | 6.6 |
-| youken | sonnet・medium | 1.5 |
+| riyousha | haiku・high | 0.7 |
+| seika | opus・high | 6.6 |
+| shugo | opus・high | 5.8 |
+| test | opus・high | 7.3 |
+| youken | sonnet・medium | 1.6 |
 
 ## 組の良さ
 
