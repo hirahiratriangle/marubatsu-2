@@ -18,8 +18,11 @@ const watchPresses = (serial) => {
   on('pointerdown', (event) => { if (event.button === 0) pointers.set(event.pointerId, pressOf(event)) })
   on('pointermove', (event) => {
     if (event.button !== 0) return
-    if (event.buttons & 1) pointers.set(event.pointerId, pressOf(event))
-    else forget(pointers, event.pointerId, 1000)
+    if (event.buttons & 1) {
+      // まだ離していない覚えは、上書きしない（動かしただけでも button を 0 で届けるブラウザがあっても、押し始めがずれない）
+      const held = pointers.get(event.pointerId)
+      if (!held || held.released) pointers.set(event.pointerId, pressOf(event))
+    } else forget(pointers, event.pointerId, 1000)
   })
   on('pointercancel', (event) => pointers.delete(event.pointerId))
   // 指の click は、離したあとの setTimeout(0) より後に届く。click が来ない押し（外で離すなど）だけを、ここで忘れる

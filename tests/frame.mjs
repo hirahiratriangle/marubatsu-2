@@ -26,7 +26,9 @@ export const launch = async () => {
     } catch { response.writeHead(404).end() }
   })
   await new Promise((done) => server.listen(0, '127.0.0.1', done))
-  const browser = await puppeteer.launch({ executablePath, args: ['--no-sandbox'] })
+  // Chrome は、変わった所だけを描き足す時に、斜めの線の縁の色がわずかに変わることがある（同じ場面を続けて撮っても、画像が2種類になる）。
+  // 画像どうしを比べられるように、いつも全体を描かせる
+  const browser = await puppeteer.launch({ executablePath, args: ['--no-sandbox', '--disable-partial-raster'] })
   return {
     open: (options) => open(browser, `http://127.0.0.1:${server.address().port}/`, options),
     close: async () => { await browser.close(); server.close() },
