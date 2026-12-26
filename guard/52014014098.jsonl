@@ -1,0 +1,19 @@
+{"time": "2026-12-26T21:54:34.456119+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$T/c5.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T21:55:02.379368+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/riyo/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T21:55:05.592404+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/riyo/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T21:55:47.768994+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/seika-tool/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T21:58:44.919524+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T21:59:41.559300+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/r.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:00:12.391902+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$D/reply.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:00:14.981206+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kz/retro.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:01:52.314535+00:00", "agent": "youken", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-26T22:03:09.972416+00:00", "agent": "seika", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-26T22:03:30.589665+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kaizen-pr10.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:03:43.663237+00:00", "agent": "shugo", "tool": "Bash", "article": "第4条1", "reason": "公開されるIssue・PRに書こうとした：12桁の数字（個人番号の可能性）がある。架空データでも使わない"}
+{"time": "2026-12-26T22:03:43.761120+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kiroku-10.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:04:31.871151+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/seika-try/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:05:32.691975+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c10.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:06:07.586962+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/jissou-c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:06:21.775382+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/h/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:06:24.278257+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/h/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-26T22:09:02.938922+00:00", "agent": "shugo", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c10.md）を読めないため、名乗りを確かめられない"}
