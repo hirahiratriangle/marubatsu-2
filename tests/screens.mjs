@@ -207,7 +207,12 @@ const checks = {
       const style = (n) => t.page.$eval(t.cell(n), (e) => ['', '::before', '::after'].map((p) => { const s = getComputedStyle(e, p || null); return [...s].map((k) => `${k}:${s.getPropertyValue(k)}`).join(';') }).join('|'))
       const board = await boardOf(t)
       const focus = (await t.look()).focus
-      const outside = [await t.page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('.cell').forEach((c) => c.remove()); return m.outerHTML }), await shot('#status'), await shot('#actions'), focus]
+      // 盤面の外は、上・下・左・右の帯を全部撮る（ボタンの場所は、出ていないと幅が0なので、要素では切り取れない）
+      const b = await t.box('#board')
+      const strips = [[0, 0, 360, b.y], [0, b.y + b.height, 360, 640 - b.y - b.height], [0, b.y, b.x, b.height], [b.x + b.width, b.y, 360 - b.x - b.width, b.height]]
+      const around = []
+      for (const [x, y, width, height] of strips) around.push(await t.page.screenshot({ clip: { x, y, width, height }, encoding: 'base64' }))
+      const outside = [await t.page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('.cell').forEach((c) => c.remove()); return m.outerHTML }), ...around, focus]
       const tree = await t.page.accessibility.snapshot({ interestingOnly: false })
       const names = []
       const others = []
@@ -220,8 +225,11 @@ const checks = {
         cells[n - 1].hover = [await style(n), await shot(t.cell(n))]
         await t.page.mouse.move(1, 1)
       }
+      // マウスのあとの focus() では焦点の枠が出ないので、キーを一度使ってから当てる
+      await t.page.keyboard.press('Shift')
       for (let n = 1; n <= 9; n++) if (board[n - 1] === '.') {
         await t.page.focus(t.cell(n))
+        assert.ok(await t.page.$eval(t.cell(n), (e) => e.matches(':focus-visible')), `マス${n}の焦点の枠`)
         cells[n - 1].focus = [await style(n), await shot(t.cell(n))]
       }
       const plain = (n) => cells[n - 1].html.replace(/data-cell="\d"/, '').replace(/\d行\d列/, '')
