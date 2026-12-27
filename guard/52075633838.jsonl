@@ -1,0 +1,5 @@
+{"time": "2026-12-27T07:34:24.373913+00:00", "agent": "test", "tool": "Bash", "article": "第4条1", "reason": "公開されるIssue・PRに書こうとした：12桁の数字（個人番号の可能性）がある。架空データでも使わない"}
+{"time": "2026-12-27T07:34:33.276615+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【riyousha】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T07:34:36.090146+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/riyousha-reply-14.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:37:24.235055+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$D/kaizen-furikaeri-11.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:38:17.441947+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/y11.md）を読めないため、名乗りを確かめられない"}
