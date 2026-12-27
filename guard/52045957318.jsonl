@@ -1,0 +1,15 @@
+{"time": "2026-12-27T02:48:41.667129+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kaizen13.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T02:48:44.998606+00:00", "agent": "chousei", "tool": "Bash", "article": "第13条", "reason": "本文を標準入力（-F -）で渡すと名乗りを確かめられない。-b か、ファイルで渡す"}
+{"time": "2026-12-27T02:48:51.379523+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【kiroku】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T02:48:52.629535+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/y13.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T02:48:54.856233+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/y13.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T02:49:02.622498+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/riyousha-13.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T02:49:44.276365+00:00", "agent": "shugo", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/shugo13.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T02:52:06.402727+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/r.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T02:53:49.449976+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/seika-p/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T02:54:28.229862+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/test-agent-13-4KEr/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:06:44.927798+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:06:47.075553+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:08:58.140956+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/seika-touch/body.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:10:42.892677+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/hantai-c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:13:54.644780+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c.md）を読めないため、名乗りを確かめられない"}
