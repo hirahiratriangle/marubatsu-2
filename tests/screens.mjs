@@ -773,6 +773,7 @@ const checks = {
       assert.ok(colors.cross !== colors.cell && colors.ring !== colors.cell, `印と地の色が同じ（${scheme}）`)
       assert.equal(new Set(colors.edges).size, 1, `マスの縁の色が揃わない（${scheme}）`)
       await t.press(t.cell(3)); await shot('終局後・勝ち')
+      assert.equal(await t.page.$$eval('.cell, #again', (all) => new Set(all.map((e) => getComputedStyle(e).borderTopColor)).size), 1, `終局後の縁の色が揃わない（${scheme}）`)
       await focus('#again', '終局後・もう一度遊ぶに焦点')
       await t.close()
       const sheet = await open({ width: 1080, height: 1320 })
