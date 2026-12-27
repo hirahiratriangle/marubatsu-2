@@ -36,6 +36,19 @@
       <button type="button" id="start">はじめる</button>
       <button type="button" id="again" hidden>もう一度遊ぶ</button>
     </div>
+    <div class="choice" role="group" aria-labelledby="mark-name">
+      <span id="mark-name">あなたの印</span>
+      <button type="button" class="option" data-choose-mark="o" aria-pressed="true" aria-disabled="false">○</button>
+      <button type="button" class="option" data-choose-mark="x" aria-pressed="false" aria-disabled="false">×</button>
+    </div>
+    <div class="choice" role="group" aria-labelledby="level-name">
+      <span id="level-name">強さ</span>
+      <button type="button" class="option" data-choose-level="weak" aria-pressed="false" aria-disabled="false">よわい</button>
+      <button type="button" class="option" data-choose-level="normal" aria-pressed="true" aria-disabled="false">ふつう</button>
+      <button type="button" class="option" data-choose-level="strong" aria-pressed="false" aria-disabled="false">つよい（勝てません）</button>
+    </div>
+    <p id="score">あなたの勝ち <b id="wins">0</b>　負け <b id="losses">0</b>　引き分け <b id="draws">0</b></p>
+    <p id="note">読み込み直すと成績は消えます</p>
   </main>
   <script src="rules.js"></script>
   <script src="press.js"></script>

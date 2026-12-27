@@ -11,7 +11,9 @@ body { margin: 0; background: #fff; color: #1b1b1b; font: 16px/22px system-ui, s
 main { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px; }
 
 /* 2行ぶんの高さを、いつも取る（文の長さで盤面が動かない） */
-#status { margin: 0; height: 44px; display: flex; align-items: center; text-align: center; font-weight: bold; }
+#status { margin: 0; height: 44px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; font-weight: bold; }
+/* 文ごとのかたまり。折れるのは、2つの文の間だけ（A15） */
+#status span { white-space: nowrap; }
 
 #board {
   position: relative; display: grid; gap: var(--gap);
@@ -41,3 +43,20 @@ button {
 
 :focus-visible { outline: 4px solid #e07a00; outline-offset: 1px; }
 .cell:focus-visible { z-index: 1; }
+
+/* 選ぶ所：選んだものは太い縁、使えないあいだは破線の縁。色を置き換える表示でも残るように、形で分ける */
+.choice { display: flex; align-items: center; gap: 4px; height: 44px; font-size: 13px; white-space: nowrap; }
+.option { height: 44px; min-width: 44px; padding: 0 7px; }
+.option[aria-pressed="true"] { border-width: 5px; padding: 0 4px; font-weight: bold; }
+.option[aria-disabled="true"] { border-style: dashed; color: #666; }
+#score, #note { margin: 0; white-space: nowrap; }
+#score { line-height: 24px; }
+#note { font-size: 12px; line-height: 20px; }
+
+/* 色を置き換える表示では、背景の色と線の色は文字の色に合わせて変わらないので、名前の色で塗る */
+@media (forced-colors: active) {
+  .cell[data-mark="x"]::before, .cell[data-mark="x"]::after { background: ButtonText; }
+  #board line { stroke: Highlight; }
+  /* 書かないと、押したマスやボタンの縁に、焦点と紛らわしい色が残る */
+  button, .cell.won, #actions button { border-color: ButtonText; }
+}

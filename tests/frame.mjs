@@ -15,7 +15,8 @@ const puppeteer = createRequire(resolve(dir, 'package.json'))('puppeteer-core')
 
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 
-export const launch = async () => {
+// args：Chrome に足す引数（A11 で、戻る用の控えを切る）
+export const launch = async (args = []) => {
   const server = createServer(async (request, response) => {
     const path = resolve(APP, '.' + new URL(request.url, 'http://x').pathname.replace(/\/$/, '/index.html'))
     try {
@@ -28,7 +29,7 @@ export const launch = async () => {
   await new Promise((done) => server.listen(0, '127.0.0.1', done))
   // Chrome は、変わった所だけを描き足す時に、斜めの線の縁の色がわずかに変わることがある（同じ場面を続けて撮っても、画像が2種類になる）。
   // 画像どうしを比べられるように、いつも全体を描かせる
-  const browser = await puppeteer.launch({ executablePath, args: ['--no-sandbox', '--disable-partial-raster'] })
+  const browser = await puppeteer.launch({ executablePath, args: ['--no-sandbox', '--disable-partial-raster', ...args] })
   return {
     open: (options) => open(browser, `http://127.0.0.1:${server.address().port}/`, options),
     close: async () => { await browser.close(); server.close() },
@@ -36,7 +37,8 @@ export const launch = async () => {
 }
 
 // computer：コンピューターに打たせるマス（1〜9）を順に並べたもの（「よわい」用。Math.random を、読み込みの前に差し替える）。
-// 使い切ったあとに乱数が要ると、画面のエラーになる。渡さなければ、ふつうの乱数のまま
+// 使い切ったあとに乱数が要ると、画面のエラーになる。'lowest' なら、打ってよいマスのいちばん小さい番号を、いつも選ぶ。
+// 渡さなければ、ふつうの乱数のまま
 const open = async (browser, url, { width = 360, height = 640, computer } = {}) => {
   const page = await browser.newPage()
   const errors = []
@@ -47,7 +49,8 @@ const open = async (browser, url, { width = 360, height = 640, computer } = {}) 
   page.on('dialog', (d) => { errors.push(`確認の窓：${d.message()}`); d.dismiss() })
   await page.setViewport({ width, height, hasTouch: true })
   await page.evaluateOnNewDocument((queue) => {
-    if (queue) {
+    if (queue === 'lowest') Math.random = () => 0
+    else if (queue) {
       Math.random = () => {
         if (!queue.length) throw new Error('用意した乱数が足りない')
         const empty = [...document.querySelectorAll('.cell')].filter((c) => c.dataset.mark === '').map((c) => Number(c.dataset.cell))
@@ -56,16 +59,28 @@ const open = async (browser, url, { width = 360, height = 640, computer } = {}) 
         return (empty.indexOf(want) + 0.5) / empty.length
       }
     }
-    // 盤面・一行・ボタンの移り変わりを、時刻つきで記録する
+    // 盤面・一行・選ぶ所・成績の移り変わりを、時刻つきで記録する
     window.history_ = []
+    window.writes_ = 0 // #status が書き換えられた回数
+    window.presses_ = [] // 押し始めが届いた時の、押した所と一行（ねらった番に届いたかを、あとで見る）
+    const pressed = (event) => {
+      if (event.repeat || (event.type === 'keydown' && /Tab|Shift/.test(event.key))) return
+      window.presses_.push({ target: event.target.closest('button')?.textContent ?? '', text: document.getElementById('status').textContent })
+    }
+    for (const type of ['pointerdown', 'keydown']) addEventListener(type, pressed, true)
+    window.choice_ = () => [...document.querySelectorAll('.option')].map((b) => `${b.textContent}${b.getAttribute('aria-pressed') === 'true' ? '＊' : ''}${b.getAttribute('aria-disabled') === 'true' ? '（使えない）' : ''}`).join(' ')
+    window.score_ = () => ['wins', 'losses', 'draws'].map((id) => document.getElementById(id).textContent).join('-')
     addEventListener('DOMContentLoaded', () => {
       const note = () => {
         const look = [...document.querySelectorAll('.cell')].map((c) => c.dataset.mark || '.').join('')
         const text = document.getElementById('status').textContent
         const last = window.history_.at(-1)
-        if (last?.look !== look || last?.text !== text) window.history_.push({ look, text, at: performance.now() })
+        const choice = window.choice_()
+        const score = window.score_()
+        if (last?.look !== look || last?.text !== text || last?.choice !== choice || last?.score !== score) window.history_.push({ look, text, choice, score, at: performance.now() })
       }
       note()
+      new MutationObserver((all) => { window.writes_ += all.length }).observe(document.getElementById('status'), { subtree: true, childList: true, characterData: true })
       new MutationObserver(note).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true })
     })
   }, computer ?? null)
@@ -94,15 +109,27 @@ const open = async (browser, url, { width = 360, height = 640, computer } = {}) 
     board: [...document.querySelectorAll('.cell')].map((c) => c.dataset.mark || '.').join(''),
     status: document.getElementById('status').textContent,
     buttons: [...document.querySelectorAll('#start, #again')].filter((b) => b.offsetParent).map((b) => b.id).join(),
+    choice: window.choice_(),
+    score: window.score_(),
     focus: document.activeElement.id || document.activeElement.dataset.cell || document.activeElement.tagName,
   }))
   const until = (test, arg) => page.waitForFunction(test, { timeout: 5000, polling: 20 }, arg)
+  const press = async (selector, way = 'mouse', where) => { await ways[way].down(selector, where); await ways[way].up(); await sleep(way === 'touch' ? 60 : 20) }
+  const option = (value) => `[data-choose-mark="${value}"], [data-choose-level="${value}"]`
   return {
     page, cdp, errors, requests, cell, box, point, ways, look, until,
-    press: async (selector, way = 'mouse', where) => { await ways[way].down(selector, where); await ways[way].up(); await sleep(way === 'touch' ? 60 : 20) },
+    press, option,
+    // 印（o・x）と強さ（weak・normal・strong）を選び、選べたことをその場で見る
+    choose: async (values, way) => {
+      for (const value of values) {
+        await press(option(value), way)
+        if (await page.$eval(option(value), (e) => e.getAttribute('aria-pressed')) !== 'true') throw new Error(`${value} を選べない`)
+      }
+    },
     clickOnly: (selector) => page.$eval(selector, (e) => e.click()),
     // 遊ぶ人の番か、終局になるまで待つ
     settled: () => until(() => /あなたの番|勝ち|負け|引き分け/.test(document.getElementById('status').textContent)),
+    presses: () => page.evaluate(() => window.presses_),
     history: () => page.evaluate(() => window.history_),
     close: () => page.close(),
   }

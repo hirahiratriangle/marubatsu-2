@@ -9,11 +9,21 @@
   const lines = [...board.querySelectorAll('[data-line]')]
   const start = document.getElementById('start')
   const again = document.getElementById('again')
+  const options = [...document.querySelectorAll('.option')].map((button) => ({
+    button,
+    part: button.dataset.chooseMark ? { mark: button.dataset.chooseMark } : { level: button.dataset.chooseLevel },
+  }))
 
   // 状態はこれだけ。いまのゲームは最後の1つで、画面に出すものは、すべてここから計算する
   let games = []
+  // 次のゲームの印と強さ。始める時に、ゲームへ写す。画面の表示は、ここから描くだけで、読み戻さない
+  let choice = { mark: 'o', level: 'normal' }
   const current = () => games.at(-1)
   const serial = () => `${games.length}-${current()?.moves.length ?? 0}`
+
+  // 選べるのは、はじめる前と終局後だけ（R5）
+  const canChoose = () => !current() || Rules.turnOf(current()) === null
+  const isChosen = (part) => Object.entries(part).every(([name, value]) => choice[name] === value)
 
   const messageOf = (game) => {
     if (!game) return 'はじめるを押してください'
@@ -43,7 +53,19 @@
     lines.forEach((line, n) => line.classList.toggle('shown', done.includes(n)))
     start.hidden = game !== undefined
     again.hidden = !over
-    status.textContent = messageOf(game)
+    // 同じ文を書き直すと、読み上げがもう一度知らせるおそれがあるので、変わった時だけ書く。文ごとに折れないかたまりにする（A15）
+    const message = messageOf(game)
+    if (status.textContent !== message) {
+      status.replaceChildren(...message.split(/(?<=。)/).map((text) => Object.assign(document.createElement('span'), { textContent: text })))
+    }
+    for (const { button, part } of options) {
+      button.setAttribute('aria-pressed', String(isChosen(part)))
+      button.setAttribute('aria-disabled', String(!canChoose()))
+    }
+    const score = Rules.tally(games)
+    for (const [id, result] of [['wins', 'win'], ['losses', 'loss'], ['draws', 'draw']]) {
+      document.getElementById(id).textContent = score[result]
+    }
   }
 
   const update = (game, isNew) => {
@@ -67,13 +89,20 @@
   const startGame = () => {
     // 押したボタンが消える前に、焦点を盤面の入れ物へ移す。特定のマスへは移さない（B4、二度押し）
     board.focus({ preventScroll: true })
-    update(Rules.newGame(current(), 'o', 'weak'), true)
+    update(Rules.newGame(current(), choice.mark, choice.level), true)
   }
 
   watchPresses(serial)
   cells.forEach((cell, i) => cell.addEventListener('click', () => {
     if (current()) update(Rules.play(current(), 'human', i), false)
   }))
+  for (const { button, part } of options) {
+    button.addEventListener('click', () => {
+      if (!canChoose() || isChosen(part)) return
+      choice = { ...choice, ...part }
+      render()
+    })
+  }
   start.addEventListener('click', () => { if (!current()) startGame() })
   again.addEventListener('click', () => { if (current() && Rules.turnOf(current()) === null) startGame() })
   render()
