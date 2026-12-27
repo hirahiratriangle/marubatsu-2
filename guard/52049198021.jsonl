@@ -1,0 +1,18 @@
+{"time": "2026-12-27T03:21:18.429469+00:00", "agent": "jissou", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-27T03:25:51.290048+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:25:53.995273+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:26:38.243236+00:00", "agent": "riyousha", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-27T03:27:05.860633+00:00", "agent": "chousei", "tool": "Bash", "article": "第13条", "reason": "本文を標準入力（-F -）で渡すと名乗りを確かめられない。-b か、ファイルで渡す"}
+{"time": "2026-12-27T03:27:12.838964+00:00", "agent": "shugo", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-27T03:27:19.599816+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【riyousha】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T03:27:39.721846+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kaizen-check/comment14.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:27:50.406616+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/r.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:27:52.268044+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/r.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:28:39.797165+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kiroku-14.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:28:42.368886+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【kiroku】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T03:29:30.165221+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/seika-w/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:29:34.925612+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/seika-w/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:32:34.140882+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/test14/body.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:34:18.463034+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/h14.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:35:41.774895+00:00", "agent": "shugo", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/shugo14/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:36:42.898751+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/j11.md）を読めないため、名乗りを確かめられない"}
