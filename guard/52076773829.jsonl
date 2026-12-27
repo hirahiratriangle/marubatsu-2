@@ -1,0 +1,16 @@
+{"time": "2026-12-27T07:45:26.804920+00:00", "agent": "chousei", "tool": "Bash", "article": "第13条", "reason": "本文を標準入力（-F -）で渡すと名乗りを確かめられない。-b か、ファイルで渡す"}
+{"time": "2026-12-27T07:45:30.167536+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/riyousha_pr16.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:45:33.241559+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/youken16.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:45:33.432887+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【riyousha】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T07:45:34.117031+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kaizen_pr16.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:45:37.252056+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【kaizen】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T07:45:51.152440+00:00", "agent": "shugo", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/shugo16/body.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:45:51.691716+00:00", "agent": "youken", "tool": "Bash", "article": "第4条4", "reason": "gh api で変えてよいのは、Issueの作成と、内部のIssue・PRへのコメントとラベルだけ"}
+{"time": "2026-12-27T07:47:08.364126+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/hantai16-body.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:47:10.678146+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c16.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:47:43.087115+00:00", "agent": "jissou", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/jissou-16.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:48:16.434389+00:00", "agent": "親セッション", "tool": "Bash", "article": "第11条R1", "reason": "親セッションは場であって主体ではないため、作業をしない"}
+{"time": "2026-12-27T07:48:31.298784+00:00", "agent": "hantai", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-27T07:48:40.066120+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/hantai16.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:48:50.642674+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$T/c16.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T07:49:03.120804+00:00", "agent": "seika", "tool": "Bash", "article": "第4条4", "reason": "ほかのリポジトリ（$R）は扱わない"}
