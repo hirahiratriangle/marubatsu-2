@@ -29,29 +29,35 @@ const Rules = (() => {
   const finishing = (board, mark) => emptyCells(board).filter((i) => judge(put(board, i, mark)).winner === mark)
 
   // 双方が最善を尽くしたときの結果を、mark から見た 1（勝ち）・0（引き分け）・-1（負け）で返す。次に打つのは turn
-  // 一度読んだ盤面は覚える。毎回終わりまで読むと、遅い CPU の1手目が1秒を超える（R3）
-  const known = new Map()
-  const outcome = (board, mark, turn) => {
-    const key = board.map((m) => m ?? '.').join('') + mark + turn
-    if (!known.has(key)) known.set(key, readOutcome(board, mark, turn))
+  // 一度読んだ盤面は known に覚える。毎回終わりまで読むと、遅い CPU の1手目が1秒を超える（R3）。
+  // known は1手ごとに作って捨てる。残すと、印や先手が変わった次のゲームで、同じ盤面の手番が逆になる
+  const outcome = (board, mark, turn, known) => {
+    const key = board.map((m) => m ?? '.').join('')
+    if (!known.has(key)) known.set(key, readOutcome(board, mark, turn, known))
     return known.get(key)
   }
-  const readOutcome = (board, mark, turn) => {
+  const readOutcome = (board, mark, turn, known) => {
     const { over, winner } = judge(board)
     if (over) return winner === null ? 0 : winner === mark ? 1 : -1
-    const results = emptyCells(board).map((i) => outcome(put(board, i, turn), mark, other(turn)))
+    const results = emptyCells(board).map((i) => outcome(put(board, i, turn), mark, other(turn), known))
     return turn === mark ? Math.max(...results) : Math.min(...results)
   }
 
   // D7：結果がいちばん良くなる手の全部（手数の長さは見ない）
   const bestMoves = (board, mark) => {
     const cells = emptyCells(board)
-    const results = cells.map((i) => outcome(put(board, i, mark), mark, other(mark)))
+    const known = new Map()
+    const results = cells.map((i) => outcome(put(board, i, mark), mark, other(mark), known))
     return cells.filter((_, n) => results[n] === Math.max(...results))
   }
 
   // 先に当てはまるもの（空でない最初の並び）
-  const firstOf = (...lists) => lists.find((make) => make().length)()
+  const firstOf = (...lists) => {
+    for (const make of lists) {
+      const cells = make()
+      if (cells.length) return cells
+    }
+  }
 
   // コンピューターの打ってよいマス（番号順）。強さごとに、盤面と自分の印だけから決める
   const CANDIDATES = {
@@ -63,9 +69,10 @@ const Rules = (() => {
       () => emptyCells(board),
     ),
     strong: (board, mark) => { // D7
+      const wins = finishing(board, mark)
+      if (wins.length) return wins
       const best = bestMoves(board, mark)
       return firstOf(
-        () => finishing(board, mark),
         () => finishing(board, other(mark)).filter((i) => best.includes(i)),
         () => best,
       )
