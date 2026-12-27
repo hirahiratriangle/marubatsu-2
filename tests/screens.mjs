@@ -664,17 +664,19 @@ const checks = {
       const same = async () => {
         assert.deepEqual(await t.box('#board'), place)
         // 文字ごとの位置から、折れた所のすぐ前の文字を集める
-        const { text, breaks } = await t.page.evaluate(() => {
+        const { text, breaks, inside } = await t.page.evaluate(() => {
           const status = document.getElementById('status')
           const walker = document.createTreeWalker(status, NodeFilter.SHOW_TEXT)
           const letters = []
           for (let node; (node = walker.nextNode());) for (let i = 0; i < node.length; i++) {
             const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1)
-            letters.push({ letter: node.data[i], top: range.getBoundingClientRect().top })
+            const { top, left, right } = range.getBoundingClientRect()
+            letters.push({ letter: node.data[i], top, inside: left >= 0 && right <= innerWidth })
           }
-          return { text: status.textContent, breaks: letters.flatMap((l, i) => (i && Math.abs(l.top - letters[i - 1].top) > 4 ? [letters[i - 1].letter] : [])) }
+          return { text: status.textContent, inside: letters.every((l) => l.inside), breaks: letters.flatMap((l, i) => (i && Math.abs(l.top - letters[i - 1].top) > 4 ? [letters[i - 1].letter] : [])) }
         })
         assert.ok(breaks.length <= 1 && breaks.every((l) => l === '。'), `「${text}」が「${breaks}」のあとで折れる`)
+        assert.ok(inside, `「${text}」が画面の横へはみ出す`)
         texts[text] = (texts[text] ?? 0) + breaks.length
       }
       await same()
