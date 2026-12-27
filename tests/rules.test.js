@@ -115,6 +115,33 @@ for (const [id, level, name, possible] of [['A9', 'normal', 'ふつうには、�
   })
 }
 
+test('A13 成績は、終局したゲームだけを、そのゲームの遊ぶ人の印から見て1つずつ数える', () => {
+  const kinds = { win: 0, loss: 0, draw: 0 }
+  const games = []
+  for (const mark of ['o', 'x']) for (const humanFirst of [true, false]) {
+    const seen = new Set()
+    const walk = (game) => {
+      const board = Rules.boardOf(game)
+      const key = board.join()
+      if (seen.has(key)) return
+      seen.add(key)
+      const expected = { win: 0, loss: 0, draw: 0 }
+      if (finished(board)) {
+        const kind = doneBy(board, mark).length ? 'win' : doneBy(board, enemy(mark)).length ? 'loss' : 'draw'
+        expected[kind]++
+        kinds[kind]++
+        games.push(game)
+      }
+      assert.deepEqual(Rules.tally([game]), expected)
+      if (!finished(board)) for (const i of emptyOf(board)) walk(Rules.play(game, Rules.turnOf(game), i))
+    }
+    walk({ ...Rules.newGame(undefined, mark, 'weak'), humanFirst })
+  }
+  assert.ok(Object.values(kinds).every((n) => n > 0))
+  // 印の違うゲームを混ぜて並べても、終わっていないゲームが最後にあっても、足し合わせになる
+  assert.deepEqual(Rules.tally([...games, Rules.newGame(games.at(-1), 'o', 'strong')]), kinds)
+})
+
 test('自分の番の空きマスのほかには、1手も進まない。先手はゲームごとに入れ替わる', () => {
   for (const mark of ['o', 'x']) {
     let previous

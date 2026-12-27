@@ -37,14 +37,6 @@
     return `${computerWasFirst ? 'コンピューターが先に置きました。' : ''}あなたの番です（あなたは ${SIGN[game.humanMark]}）`
   }
 
-  // 成績は、終局したゲームを、そのゲームの印で数える（D4）
-  const resultOf = (game) => {
-    const { over, winner } = Rules.judge(Rules.boardOf(game))
-    if (!over) return null
-    if (winner === null) return 'draw'
-    return winner === game.humanMark ? 'win' : 'loss'
-  }
-
   const render = () => {
     const game = current()
     const marks = game ? Rules.boardOf(game) : Array(9).fill(null)
@@ -70,9 +62,9 @@
       button.setAttribute('aria-pressed', String(isChosen(part)))
       button.setAttribute('aria-disabled', String(!canChoose()))
     }
-    const results = games.map(resultOf)
+    const score = Rules.tally(games)
     for (const [id, result] of [['wins', 'win'], ['losses', 'loss'], ['draws', 'draw']]) {
-      document.getElementById(id).textContent = results.filter((r) => r === result).length
+      document.getElementById(id).textContent = score[result]
     }
   }
 

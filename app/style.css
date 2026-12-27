@@ -57,4 +57,6 @@ button {
 @media (forced-colors: active) {
   .cell[data-mark="x"]::before, .cell[data-mark="x"]::after { background: ButtonText; }
   #board line { stroke: Highlight; }
+  /* 書かないと、マウスや指で置いたマスの縁に、焦点と紛らわしい色が残る */
+  button { border-color: ButtonText; }
 }

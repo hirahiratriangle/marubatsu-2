@@ -110,11 +110,21 @@ const Rules = (() => {
     return (game.moves.length % 2 === 0) === game.humanFirst ? 'human' : 'computer'
   }
 
+  // D4：終局したゲームだけを、そのゲームの印で数える
+  const tally = (games) => {
+    const score = { win: 0, loss: 0, draw: 0 }
+    for (const game of games) {
+      const { over, winner } = judge(boardOf(game))
+      if (over) score[winner === null ? 'draw' : winner === game.humanMark ? 'win' : 'loss']++
+    }
+    return score
+  }
+
   // who の番で、空いているマスのときだけ、1手進めたゲームを返す。ほかは同じゲームを返す
   const play = (game, who, cell) =>
     turnOf(game) === who && boardOf(game)[cell] === null
       ? { ...game, moves: [...game.moves, cell] }
       : game
 
-  return { LINES, other, judge, candidates, choose, newGame, markOf, boardOf, turnOf, play }
+  return { LINES, other, judge, candidates, choose, newGame, markOf, boardOf, turnOf, tally, play }
 })()
