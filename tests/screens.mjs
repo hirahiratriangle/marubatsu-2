@@ -38,7 +38,20 @@ const drawn = (humanFirst) => find(humanFirst, (g, r) => r.winner === null)
 const frame = await launch()
 const extra = [] // 引数を変えて開いた Chrome
 const pages = []
-const open = async (options) => { const t = await frame.open(options); pages.push(t); return t }
+// 画面は、1枚ごとに別の Chrome で開く。同じ Chrome で何枚も開くと、裏に回った画面で、指とマウスの返事が何秒も遅れるか、来ない。
+// 閉じた画面の Chrome は、次の画面に使い回す
+const chromes = [frame]
+const idle = [frame]
+const open = async (options) => {
+  let own = idle.pop()
+  if (!own) { own = await launch(); chromes.push(own) }
+  const t = await own.open(options)
+  const { close } = t
+  let closed = false
+  t.close = async () => { if (closed) return; closed = true; await close(); idle.push(own) }
+  pages.push(t)
+  return t
+}
 const play = async (t, cells, way) => { for (const c of cells) { await t.settled(); await t.press(t.cell(c), way) } await t.settled() }
 const boardOf = async (t) => (await t.look()).board
 const marks = (board, mark) => [...board].filter((m) => m === mark).length
@@ -800,8 +813,7 @@ for (const id of chosen.length ? chosen : Object.keys(checks)) {
     failed++
     console.log(`落ちた ${id}：${error.message}`)
   }
-  for (const t of pages.splice(0)) if (!t.page.isClosed()) await t.close()
+  for (const t of pages.splice(0)) await t.close()
 }
-for (const chrome of extra) await chrome.close().catch(() => {})
-await frame.close()
+for (const chrome of [...extra, ...chromes]) await chrome.close().catch(() => {})
 process.exit(failed ? 1 : 0)
