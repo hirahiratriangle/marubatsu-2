@@ -1,0 +1,12 @@
+{"time": "2026-12-27T03:39:24.346167+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$BODY）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:39:30.268100+00:00", "agent": "kaizen", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【kaizen】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T03:39:55.957195+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/riyousha/kakunin.txt）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:39:59.982025+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（/home/runner/work/_temp/riyousha/kakunin.txt）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:40:06.927992+00:00", "agent": "riyousha", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【riyousha】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-27T03:40:46.614888+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:42:35.485536+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:43:35.612849+00:00", "agent": "test", "tool": "Bash", "article": "第4条4", "reason": "gh api で変えてよいのは、Issueの作成と、内部のIssue・PRへのコメントとラベルだけ"}
+{"time": "2026-12-27T03:43:42.204128+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/test-k.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:43:59.049450+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/r15.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:46:15.342832+00:00", "agent": "seika", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/b.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-27T03:49:56.873706+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$W/c.md）を読めないため、名乗りを確かめられない"}
