@@ -1,0 +1,5 @@
+{"time": "2026-12-28T00:33:59.343666+00:00", "agent": "親セッション", "tool": "Bash", "article": "第11条R1", "reason": "親セッションは場であって主体ではないため、作業をしない"}
+{"time": "2026-12-28T00:34:53.491455+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【kiroku】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-28T00:34:57.059659+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kiroku-comment-17.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-28T00:35:24.520372+00:00", "agent": "親セッション", "tool": "Bash", "article": "第11条R1", "reason": "親セッションは場であって主体ではないため、作業をしない"}
+{"time": "2026-12-28T00:35:55.974941+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/hantai17.md）を読めないため、名乗りを確かめられない"}
