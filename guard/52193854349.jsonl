@@ -1,0 +1,9 @@
+{"time": "2026-12-28T00:18:55.897942+00:00", "agent": "shugo", "tool": "Bash", "article": "第4条4", "reason": "ほかのリポジトリ（$R）は扱わない"}
+{"time": "2026-12-28T00:19:09.177853+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/test-done.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-28T00:19:28.698542+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【hantai】」で始める。どのエージェントが書いたかを残すため"}
+{"time": "2026-12-28T00:19:43.198969+00:00", "agent": "kiroku", "tool": "Bash", "article": "第4条4", "reason": "gh  は、エージェントに許された操作ではない"}
+{"time": "2026-12-28T00:23:06.503229+00:00", "agent": "kiroku", "tool": "Bash", "article": "第4条6", "reason": "保護されたファイルを書き換えうるコマンドなので止めた（読むだけなら、Read か、変数・繰り返し・ファイルへの書き出しを使わない cat・grep・git show に分ける）"}
+{"time": "2026-12-28T00:26:25.792530+00:00", "agent": "kiroku", "tool": "Bash", "article": "第4条4", "reason": "ほかのリポジトリ（$R）は扱わない"}
+{"time": "2026-12-28T00:27:20.095587+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/kiroku-reply-17.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-28T00:27:20.236738+00:00", "agent": "chousei", "tool": "Bash", "article": "第13条", "reason": "push先のブランチ（agent/kiroku/1-record）は「agent/chousei/…」にする。どのエージェントの仕事かを残すため（例：git push origin HEAD:agent/chousei/14-top-page）"}
+{"time": "2026-12-28T00:27:24.259632+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "コメントの本文は「【kiroku】」で始める。どのエージェントが書いたかを残すため"}
