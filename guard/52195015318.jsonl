@@ -1,0 +1,7 @@
+{"time": "2026-12-28T00:29:29.073420+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/test-17.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-28T00:29:38.141635+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/h17.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-28T00:29:54.598568+00:00", "agent": "親セッション", "tool": "Bash", "article": "第11条R1", "reason": "親セッションは場であって主体ではないため、作業をしない"}
+{"time": "2026-12-28T00:31:21.602499+00:00", "agent": "kiroku", "tool": "Bash", "article": "第13条", "reason": "本文を標準入力（-F -）で渡すと名乗りを確かめられない。-b か、ファイルで渡す"}
+{"time": "2026-12-28T00:32:17.119538+00:00", "agent": "youken", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/y17.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-28T00:32:28.359434+00:00", "agent": "test", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/c17.md）を読めないため、名乗りを確かめられない"}
+{"time": "2026-12-28T00:32:38.251666+00:00", "agent": "hantai", "tool": "Bash", "article": "第13条", "reason": "本文のファイル（$RUNNER_TEMP/hantai17.md）を読めないため、名乗りを確かめられない"}
